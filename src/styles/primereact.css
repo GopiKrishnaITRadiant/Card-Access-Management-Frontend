@@ -1,0 +1,89 @@
+/* PrimeReact overrides. Values come from shared design tokens. */
+.p-component,
+.p-inputtext,
+.p-button,
+.p-datatable {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+}
+
+.p-button {
+  gap: 0.5rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--c-brand);
+  border-radius: var(--radius-ctl);
+  background: var(--c-brand);
+  color: var(--primary-color-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.p-button:enabled:hover {
+  border-color: var(--c-brand-ink);
+  background: var(--c-brand-ink);
+}
+
+.p-button .p-button-icon {
+  margin: 0;
+}
+
+.p-button .p-button-label {
+  font-weight: 600;
+}
+
+.p-inputtext {
+  width: 100%;
+  border-color: var(--c-line);
+  border-radius: var(--radius-ctl);
+  background: var(--c-surface);
+  color: var(--c-ink);
+}
+
+.p-inputtext:enabled:focus {
+  border-color: var(--c-brand);
+  box-shadow: 0 0 0 2px var(--c-brand-soft);
+}
+
+.p-iconfield .p-inputtext {
+  padding-left: 2.5rem;
+}
+
+.p-iconfield .p-inputicon {
+  color: var(--c-ink-faint);
+}
+
+.p-datatable .p-datatable-wrapper {
+  overflow-x: auto;
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+  padding: 0.75rem 1rem;
+  border-width: 1px 0;
+  border-color: var(--c-line);
+  background: var(--c-page);
+  color: var(--c-ink-faint);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.p-datatable .p-datatable-tbody > tr {
+  background: transparent;
+  color: var(--c-ink);
+}
+
+.p-datatable .p-datatable-tbody > tr:hover {
+  background: var(--c-page);
+}
+
+.p-datatable .p-datatable-tbody > tr > td {
+  padding: 0.75rem 1rem;
+  border-width: 0 0 1px;
+  border-color: var(--c-line);
+  font-size: var(--fs-xs);
+}
+
+.p-datatable .p-datatable-tbody > tr:last-child > td {
+  border-bottom-width: 0;
+}
