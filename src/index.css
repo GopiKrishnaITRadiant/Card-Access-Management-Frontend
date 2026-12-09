@@ -1,0 +1,553 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --background: #f9fafb;
+  --foreground: #111827;
+
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+
+  --secondary: #e5e7eb;
+  --secondary-foreground: #111827;
+
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+
+  --border: #d1d5db;
+  --card: #ffffff;
+
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  /* Text-role colors — used by the typography scale below */
+  --text-heading: #0f172a; /* headings: near-black slate, highest contrast */
+  --text-subheading: #1b2535; /* sub-headings: one step lighter than heading */
+  --text-body: #334155; /* body copy / table cell text */
+  --text-muted: #64748b; /* captions, helper text, table sub-values */
+  --text-label: #475569; /* form labels, table column headers */
+  --link: var(--primary);
+
+  /* Table-specific surfaces */
+  --table-header-bg: #f1f5f9;
+  --table-header-text: #334155;
+  --table-row-bg: #ffffff;
+  --table-row-alt-bg: #f8fafc;
+  --table-row-hover-bg: #eff6ff;
+  --table-border: #e2e8f0;
+
+  --font-sans: Inter, system-ui, sans-serif;
+
+  --fs-h1: clamp(1.15rem, 1rem + 0.6vw, 1.375rem); /* page titles */
+  --fs-h2: clamp(1.05rem, 0.92rem + 0.4vw, 1.2rem); /* section headings */
+  --fs-h3: clamp(
+    0.95rem,
+    0.88rem + 0.25vw,
+    1.0625rem
+  ); /* card / panel headings */
+  --fs-subheading: clamp(
+    0.8rem,
+    0.76rem + 0.15vw,
+    0.875rem
+  ); /* sub-headings, sub-titles */
+  --fs-body: 0.8125rem; /* default body / form text */
+  --fs-small: 0.75rem; /* table cells, dense UI text */
+  --fs-medium: 0.875rem; /* default body / form text */
+  --fs-caption: 0.6875rem; /* captions, expanded/nested table text */
+
+  --lh-heading: 1.25;
+  --lh-body: 1.5;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* RADIUS */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* SHADOWS */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 4px 6px rgba(0, 0, 0, 0.15);
+
+  /* TRANSITIONS */
+  --transition: all 0.2s ease-out;
+}
+
+.dark {
+  /* COLORS - DARK THEME */
+  --background: #0f172a;
+  --foreground: #f9fafb;
+
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+
+  --secondary: #1e293b;
+  --secondary-foreground: #f9fafb;
+
+  --muted: #1e293b;
+  --muted-foreground: #9ca3af;
+
+  --border: #334155;
+  --card: #1e293b;
+
+  --success: #22c55e;
+  --warning: #fbbf24;
+  --danger: #f87171;
+
+  --text-heading: #f8fafc;
+  --text-subheading: #e2e8f0;
+  --text-body: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-label: #cbd5e1;
+  --link: var(--primary);
+
+  --table-header-bg: #1e293b;
+  --table-header-text: #e2e8f0;
+  --table-row-bg: #0f172a;
+  --table-row-alt-bg: #16213a;
+  --table-row-hover-bg: #1e3a5f;
+  --table-border: #334155;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-border: var(--border);
+  --color-card: var(--card);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+
+  --font-sans: var(--font-sans);
+}
+
+/* =========================================================
+   BASE STYLES
+========================================================= */
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 14px;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 15px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 16px;
+    }
+  }
+
+  body {
+    background: var(--background);
+    color: var(--text-body);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+
+    font-family: var(--font-sans);
+
+    font-feature-settings: "liga" on;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Unified heading scale — one family, weight/size carries hierarchy */
+  h1,
+  .text-h1 {
+    font-size: var(--fs-h1);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-heading);
+    color: var(--text-heading);
+    letter-spacing: -0.01em;
+  }
+
+  h2,
+  .text-h2 {
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-heading);
+    color: var(--text-heading);
+    letter-spacing: -0.01em;
+  }
+
+  h3,
+  .text-h3 {
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-heading);
+    color: var(--text-heading);
+  }
+
+  h4,
+  h5,
+  h6 {
+    font-size: var(--fs-subheading);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-heading);
+    color: var(--text-subheading);
+  }
+
+  /* Use alongside a heading for a secondary line, e.g.
+     <h2>Orders</h2><p class="text-subheading">This month</p> */
+  .text-subheading {
+    font-size: var(--fs-subheading);
+    font-weight: var(--fw-medium);
+    color: var(--text-subheading);
+  }
+
+  p {
+    font-size: var(--fs-body);
+    color: var(--text-body);
+  }
+
+  label {
+    font-size: var(--fs-small);
+    font-weight: var(--fw-medium);
+    color: var(--text-label);
+  }
+
+  .text-label {
+    font-size: var(--fs-small);
+    font-weight: var(--fw-medium);
+    color: var(--text-label);
+  }
+
+  .text-body {
+    font-size: var(--fs-body);
+    color: var(--text-body);
+  }
+
+  small,
+  .text-caption {
+    font-size: var(--fs-caption);
+    color: var(--text-muted);
+  }
+
+  button {
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  input,
+  textarea,
+  select {
+    outline: none;
+    transition: var(--transition);
+    font-family: var(--font-sans);
+    font-size: var(--fs-small);
+    color: var(--text-body);
+  }
+}
+
+/* =========================================================
+   CUSTOM UTILITIES
+========================================================= */
+
+@utility flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@utility page-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  /* max-width: 1280px; */
+}
+
+@utility card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+/*SCROLLBAR*/
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+/*SELECTION*/
+::selection {
+  background: #2563eb;
+  color: white;
+}
+
+/* =========================================================
+   DATATABLE (all tables app-wide)
+   Font family/size/color unified via variables; only visual
+   surfaces (header bg, row stripe, hover, borders) are new.
+========================================================= */
+.p-datatable .p-datatable-thead > tr > th {
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  color: var(--table-header-text);
+  background: var(--table-header-bg);
+  border-color: var(--table-border);
+  vertical-align: middle;
+}
+
+.p-datatable .p-datatable-tbody > tr {
+  background: var(--table-row-bg);
+}
+
+.p-datatable .p-datatable-tbody > tr:nth-child(even) {
+  background: var(--table-row-alt-bg);
+}
+
+/* .p-datatable .p-datatable-tbody > tr:hover {
+  background: var(--table-row-hover-bg);
+} */
+
+.p-datatable .p-datatable-tbody > tr > td {
+  padding: 0.6rem 0.5rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-regular);
+  color: var(--text-body);
+  border-color: var(--table-border);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.p-datatable .p-datatable-wrapper {
+  overflow-x: auto;
+}
+
+.p-datatable .p-column-filter {
+  width: 100%;
+}
+
+.p-datatable .p-datatable-header {
+  height: auto;
+  min-height: auto;
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-semibold);
+  color: var(--text-heading);
+  background: var(--card);
+  border-color: var(--table-border);
+}
+
+.p-paginator.p-component {
+  padding: 0.4rem;
+  font-size: var(--fs-small);
+  color: var(--text-body);
+  background: var(--card);
+  border-color: var(--table-border);
+}
+
+.p-paginator .p-paginator-pages .p-paginator-page,
+.p-paginator .p-dropdown {
+  min-width: 1.8rem;
+  height: 1.8rem;
+  font-size: var(--fs-small);
+}
+
+/*Inputs (all, app-wide) */
+.p-inputtext.p-component {
+  padding: 0.7rem 0.65rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-medium);
+  color: var(--text-body);
+}
+
+.p-inputnumber {
+  width: 100%;
+}
+
+.p-inputnumber-input {
+  width: 100%;
+}
+
+/*Dropdown (trigger, all app-wide)*/
+.p-dropdown.p-component {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+}
+
+.p-dropdown .p-dropdown-label {
+  font-size: var(--fs-small);
+  color: var(--text-body);
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+/*Calendar (trigger, all app-wide)*/
+.p-calendar .p-inputtext {
+  font-size: var(--fs-small);
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+/* ---------------------------------------------------------
+   BUTTONS — left exactly as-is (unchanged per request)
+--------------------------------------------------------- */
+.p-button.p-component {
+  font-size: 0.8rem;
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+.p-button .p-button-label,
+.p-button .p-button-icon {
+  font-size: 0.8rem;
+}
+
+/*Dropdown panel (portal) */
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item,
+.p-dropdown-panel .p-dropdown-filter {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  color: var(--text-body);
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+/*Calendar popup panel (portal)*/
+.p-datepicker {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  color: var(--text-body);
+}
+
+.p-datepicker table td > span {
+  width: 1.8rem;
+  height: 1.8rem;
+  line-height: 1.8rem;
+}
+
+.p-datepicker .p-datepicker-header {
+  padding: 0.4rem;
+  font-size: var(--fs-small);
+  color: var(--text-heading);
+  font-weight: var(--fw-semibold);
+}
+
+/* =========================================================
+   NESTED / EXPANDED ROW TABLE
+   Same font family + color system as the main table, one
+   step smaller to visually subordinate it within a parent row.
+========================================================= */
+.expanded-table.p-datatable .p-datatable-thead > tr > th {
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  color: var(--table-header-text);
+  background: var(--table-header-bg);
+  border-color: var(--table-border);
+}
+
+.expanded-table.p-datatable .p-datatable-tbody > tr > td {
+  /* padding: 0.1rem 0.5rem; */
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  color: var(--text-body);
+  border-color: var(--table-border);
+}
+
+.expanded-table.p-datatable .p-datatable-tbody > tr:nth-child(even) {
+  background: var(--table-row-alt-bg);
+}
+
+/* Extra-compact action icon buttons in tables */
+.action-btn-sm.p-button {
+  width: 1.75rem !important;
+  height: 1.75rem !important;
+  padding: 0 !important;
+}
+
+.action-btn-sm.p-button .p-button-icon {
+  font-size: 0.75rem !important;
+}
+
+/* Compact InputSwitch */
+.switch-sm.p-inputswitch {
+  width: 2.25rem !important;
+  height: 1.15rem !important;
+}
+
+.switch-sm.p-inputswitch .p-inputswitch-slider:before {
+  width: 0.85rem !important;
+  height: 0.85rem !important;
+  margin-top: -0.425rem !important;
+  left: 0.15rem !important;
+}
+
+.switch-sm.p-inputswitch.p-inputswitch-checked .p-inputswitch-slider:before {
+  transform: translateX(1.05rem) !important;
+}
+
+/* Compact row expander toggle */
+.expander-col-sm .p-row-toggler {
+  width: 1.25rem !important;
+  height: 1.25rem !important;
+}
+
+.expander-col-sm .p-row-toggler .p-row-toggler-icon,
+.expander-col-sm .p-row-toggler .p-icon {
+  font-size: 0.7rem !important;
+  width: 0.7rem !important;
+  height: 0.7rem !important;
+}
+
+.app-toast .p-toast-message {
+  background: #ffffff !important;
+  color: #000000 !important;
+  min-height: unset !important;
+  padding: 0.5rem 0.75rem !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.app-toast .p-toast-message .p-toast-message-content { padding: 0.5rem 0.75rem !important; align-items: center !important; }
+.app-toast .p-toast-summary, .app-toast .p-toast-detail { color: #000000 !important; margin: 0 !important; }
+.app-toast .p-toast-icon-close { color: #000000 !important; }

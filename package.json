@@ -10,9 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@primeicons/react": "^8.1.0",
-    "@primereact/ui": "^11.2.4",
     "@tailwindcss/vite": "^4.3.5",
+    "axios": "^1.22.0",
     "primeicons": "^8.1.0",
     "primereact": "^10.9.9",
     "react": "^19.3.1",

@@ -1,33 +1,36 @@
-import './App.css'
-import { useState } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
-import Sidebar from './components/layouts/Sidebar'
-import Topbar from './components/layouts/TopBar'
-import OverviewPage from './pages/OverviewPage'
-import CardsPage from './pages/CardPage'
-import DoorsPage from './pages/DoorsPage'
-import PeoplePage from './pages/PeoplePage'
+import { Navigate, Route, Routes } from "react-router-dom";
+
+import OverviewPage from "./pages/OverviewPage";
+import AccessCardsPage from "./pages/AccessCardsPage";
+import DoorsPage from "./pages/DoorsPage";
+import PeoplePage from "./pages/PeoplePage";
+import DashboardLayout from "./components/layouts/DashboardLayout";
+import ActivityLogs from "./pages/ActivityLogsPage";
+import AppUsers from "./pages/AppUsersPage";
+import Login from "./pages/LoginPage";
+import { UserLogin } from "./services/auth-service";
+
 
 function App() {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
-
   return (
-    <div className="min-h-screen bg-page text-ink lg:flex">
-      <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-      <div className="min-w-0 flex-1">
-        <Topbar onMenu={() => setSidebarOpen(true)} />
-        <main className="space-y-6 p-4 sm:p-8">
-          <Routes>
-            <Route path="/" element={<OverviewPage />} />
-            <Route path="/cards" element={<CardsPage />} />
-            <Route path="/people" element={<PeoplePage />} />
-            <Route path="/doors" element={<DoorsPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </main>
-      </div>
-    </div>
-  )
+    <Routes>
+      <Route
+        path="/login"
+        element={<Login onPasswordLogin={UserLogin} />}
+      />
+
+      <Route path="/" element={<DashboardLayout />}>
+        <Route index element={<OverviewPage />} />
+        <Route path="overview" element={<OverviewPage />} />
+        <Route path="access-cards" element={<AccessCardsPage />} />
+        <Route path="doors" element={<DoorsPage />} />
+        <Route path="people" element={<PeoplePage />} />
+        <Route path="activity-logs" element={<ActivityLogs />} />
+        <Route path="app-user" element={<AppUsers />} />
+        <Route path="*" element={<Navigate to="/overview" replace />} />
+      </Route>
+    </Routes>
+  );
 }
 
-export default App
+export default App;

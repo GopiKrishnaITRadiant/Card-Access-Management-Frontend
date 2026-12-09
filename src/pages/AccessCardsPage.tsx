@@ -5,10 +5,18 @@ import AppTable, { type ColumnType } from "../components/ui/AppTable";
 import UserAvatar from "../components/ui/UseAvatar";
 import StatusBadge from "../components/ui/StatusBadge";
 import type { AccessCard } from "../types/cardTypes";
+import StatsGrid from "../components/ui/StatGrid";
+import type { Stat } from "../types/statTypes";
 
 const CARDS_API_URL = "/api/cards";
 
-export default function CardsPage() {
+const mockStats: Stat[] = [{ label: "Active cards", value: "03", note: "Across your workspace", icon: "pi-id-card", tone: "success" },
+  {label:"Inactive cards", value:"02", note:"Across your workspace", icon:"pi-id-card", tone:"warning"},
+  {label:"Revoked cards", value:"01", note:"Across your workspace", icon:"pi-id-card", tone:"success"},
+  {label:"Pending cards", value:"04", note:"Across your workspace", icon:"pi-id-card", tone:"warning"}
+]
+
+export default function AccessCardsPage() {
   const [cards, setCards] = useState<AccessCard[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -113,8 +121,8 @@ export default function CardsPage() {
   );
 
   return (
-    <section className="overflow-hidden rounded-card border border-line bg-surface shadow-card">
-      <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+    <section className="page-container py-2 space-y-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-lg font-semibold">Recently issued cards</h2>
           <p className="text-sm text-ink-faint">
@@ -130,9 +138,8 @@ export default function CardsPage() {
           className="w-full sm:w-80"
         />
       </div>
-
-      {error && <p className="px-6 pb-4 text-sm text-danger">{error}</p>}
-
+      <StatsGrid data={mockStats} />
+      
       <AppTable
         data={rows}
         columns={columns}

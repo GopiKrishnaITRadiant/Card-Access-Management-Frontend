@@ -85,7 +85,7 @@ export default function OverviewPage() {
   );
 
   return (
-    <section className="space-y-7">
+    <section className="page-container py-2 space-y-4">
       <PageHeader
         title="Card access"
         description="A clear view of who can get in and where."
