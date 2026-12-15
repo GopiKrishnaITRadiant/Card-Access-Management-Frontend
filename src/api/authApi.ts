@@ -1,3 +1,4 @@
+import axios from "axios";
 import { authClient } from "./http";
 import { sessionStore, type AuthUser } from "../auth/sessionStore";
 
@@ -9,6 +10,7 @@ export async function loginRequest(email: string, password: string) {
     "/api/auth/login",
     { email: email.trim(), password },
   );
+
   return response.data.data;
 }
 
@@ -20,13 +22,31 @@ export function refreshAccessToken(): Promise<string> {
       .post<ApiEnvelope<AuthData>>("/api/auth/refresh")
       .then(({ data }) => {
         const auth = data.data;
+
+        if (!auth?.accessToken || !auth.user) {
+          throw new Error("Refresh response did not contain an access token and user.");
+        }
+
         sessionStore.setSession(auth.accessToken, auth.user);
         return auth.accessToken;
+      })
+      .catch((error: unknown) => {
+        // Log only diagnostic details in development; never log tokens.
+        if (import.meta.env.DEV && axios.isAxiosError(error)) {
+          console.error("Refresh request failed", {
+            status: error.response?.status,
+            message: error.response?.data?.message,
+            traceId: error.response?.data?.traceId,
+          });
+        }
+
+        throw error;
       })
       .finally(() => {
         refreshPromise = null;
       });
   }
+
   return refreshPromise;
 }
 

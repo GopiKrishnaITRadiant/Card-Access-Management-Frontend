@@ -2,7 +2,10 @@ import { useRef, useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { Avatar } from "primereact/avatar";
 import { Menu } from "primereact/menu";
+
 import applicationLogo from "../../assets/RadiantLogo.png";
+import { useAuth } from "../../auth/authContext";
+import CustomDialog from "../common/Dialouge";
 
 export type NavItem = {
   label: string;
@@ -74,10 +77,10 @@ export const dashboardLayoutConfig: DashboardLayoutConfig = {
           path: "/people",
         },
         {
-          label:"App Users",
-          icon:"pi pi-user",
-          path:"/app-user"
-        }
+          label: "App Users",
+          icon: "pi pi-user",
+          path: "/app-user",
+        },
       ],
     },
     {
@@ -106,36 +109,28 @@ export default function DashboardLayout({
     sidebarWidthOpen = "w-60",
   } = config;
 
-  // Replace this placeholder with the authenticated user's data.
-  const user = {
-    fullName: "John Doe",
-    email: "",
-    role: { name: "Administrator" },
-  };
-
   const navigate = useNavigate();
+  const { user, logout } = useAuth();
   const menuRef = useRef<Menu | null>(null);
+
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [logoutDialogVisible, setLogoutDialogVisible] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
   const userInitial =
-    user.fullName.trim().charAt(0) ||
-    user.email.trim().charAt(0) ||
+    (user?.displayName ?? "").trim().charAt(0) ||
+    (user?.email ?? "").trim().charAt(0) ||
     "U";
 
   const handleLogout = async () => {
     if (loggingOut) return;
 
-    const confirmed = window.confirm("Are you sure you want to log out?");
-    if (!confirmed) return;
-
     setLoggingOut(true);
 
     try {
-      // Call your application's logout API here, if applicable.
-      // Example: await logout();
-
-      navigate("/");
+      await logout();
+      setLogoutDialogVisible(false);
+      navigate("/login", { replace: true });
     } catch (error) {
       console.error("Logout failed:", error);
     } finally {
@@ -145,7 +140,7 @@ export default function DashboardLayout({
 
   const userMenuItems = [
     {
-      label: user.fullName || "Account",
+      label: user?.displayName || "Account",
       items: [
         {
           label: "Profile",
@@ -159,10 +154,9 @@ export default function DashboardLayout({
         },
         { separator: true },
         {
-          label: loggingOut ? "Logging out..." : "Logout",
+          label: "Logout",
           icon: "pi pi-sign-out",
-          command: () => void handleLogout(),
-          disabled: loggingOut,
+          command: () => setLogoutDialogVisible(true),
         },
       ],
     },
@@ -261,10 +255,10 @@ export default function DashboardLayout({
 
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-foreground truncate leading-tight">
-                  {user.fullName}
+                  {user?.displayName ?? "User"}
                 </p>
                 <p className="text-xs text-muted-foreground leading-tight capitalize">
-                  {user.role.name}
+                  {user?.role ?? ""}
                 </p>
               </div>
             </div>
@@ -310,10 +304,10 @@ export default function DashboardLayout({
 
               <div className="text-left hidden md:block">
                 <p className="text-sm font-medium text-foreground leading-tight">
-                  {user.fullName}
+                  {user?.displayName ?? "User"}
                 </p>
                 <p className="text-xs text-muted-foreground leading-tight capitalize">
-                  {user.role.name}
+                  {user?.role ?? ""}
                 </p>
               </div>
 
@@ -326,6 +320,19 @@ export default function DashboardLayout({
           <Outlet />
         </main>
       </div>
+
+      <CustomDialog
+        visible={logoutDialogVisible}
+        title="Log out?"
+        description="Are you sure you want to log out of your account?"
+        onHide={() => {
+          if (!loggingOut) setLogoutDialogVisible(false);
+        }}
+        onConfirm={() => void handleLogout()}
+        confirmLabel="Log out"
+        confirmSeverity="danger"
+        loading={loggingOut}
+      />
     </div>
   );
 }

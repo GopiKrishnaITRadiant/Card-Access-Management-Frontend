@@ -1,7 +1,11 @@
+import { useEffect, useState } from "react";
 import { Button } from "primereact/button";
 import StatsGrid from "../components/ui/StatGrid";
 import type { Stat } from "../types/statTypes";
 import AppTable from "../components/ui/AppTable";
+import type { AppUser } from "../types/AppUserTypes";
+import { getAppUsers } from "../services/appUserService";
+import { formatDateTime } from "../util/dateUtil";
 
 const appUserMockData: Stat[] = [
   {
@@ -35,28 +39,61 @@ const appUserMockData: Stat[] = [
 ];
 
 export default function AppUsers() {
+  const [appUsers, setAppUsers] = useState<AppUser[]>([]);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadAppUsers() {
+      try {
+        const users = await getAppUsers();
+        if (isMounted) setAppUsers(users);
+      } catch (err: unknown) {
+        if (isMounted) {
+          setError(
+            err instanceof Error ? err.message : "Unable to load app users.",
+          );
+        }
+      }
+    }
+
+    void loadAppUsers();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <div className="page-container py-4 space-y-2">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-lg font-semibold">App Users</h2>
           <p className="text-sm text-ink-faint">
-            Manage Admins and their access.
+            Manage admins and their access.
           </p>
         </div>
 
-        <Button>Add Admin</Button>
+        <Button label="Add Admin" />
       </div>
-      <StatsGrid data={appUserMockData}/>
+
+      <StatsGrid data={appUserMockData} />
+
       <AppTable
-      data={[]}
-        columns={[{ field: "employeeCode", header: "Employee Code" },
-          { field: "employeeName", header: "Employee Name" },
-          { field: "companyId", header: "Company ID" },
-          { field: "department", header: "Department" },
-          { field: "lastLoginat", header: "Last LoginAt" },
-          { field: "status", header: "Status" },
-          { field: "isActive", header: "Active" }
+        data={appUsers}
+        columns={[
+          { field: "email", header: "Email" },
+          { field: "displayName", header: "Name" },
+          { field: "employee", header: "Employee Group" },
+          { field: "team", header: "Team" },
+          {
+            field: "lastLoginedAt",
+            header: "Last Login At",
+            body: (user) =>
+              user.lastLoginedAt ? formatDateTime(user.lastLoginedAt) : "—",
+          },
+          { field: "isActive", header: "Active" },
         ]}
       />
     </div>

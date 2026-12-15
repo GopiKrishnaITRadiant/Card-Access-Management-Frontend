@@ -31,17 +31,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => installAuthInterceptors(refreshAccessToken), []);
-
   useEffect(() => {
     let mounted = true;
+
+    const uninstall = installAuthInterceptors(refreshAccessToken);
+
     void refreshAccessToken()
-      .catch(() => sessionStore.clear())
+      .catch(() => {
+        sessionStore.clear();
+      })
       .finally(() => {
         if (mounted) setIsLoading(false);
       });
+
     return () => {
       mounted = false;
+      uninstall();
     };
   }, []);
 
@@ -65,7 +70,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [session, isLoading],
   );
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={value}>
+      {isLoading ? <div>Restoring session…</div> : children}
+    </AuthContext.Provider>
+  );
 }
 
 export function useAuth() {

@@ -1,4 +1,5 @@
 import axios, {
+  AxiosHeaders,
   type AxiosError,
   type InternalAxiosRequestConfig,
 } from "axios";
@@ -27,7 +28,15 @@ export function installAuthInterceptors(
 ) {
   const requestId = apiClient.interceptors.request.use((config) => {
     const token = sessionStore.getSnapshot().accessToken;
-    if (token) config.headers.Authorization = `Bearer ${token}`;
+
+    config.headers = AxiosHeaders.from(config.headers);
+
+    if (token) {
+      config.headers.set("Authorization", `Bearer ${token}`);
+    } else {
+      config.headers.delete("Authorization");
+    }
+
     return config;
   });
 
@@ -35,14 +44,19 @@ export function installAuthInterceptors(
     (response) => response,
     async (error: AxiosError) => {
       const request = error.config as RetryConfig | undefined;
+
       if (error.response?.status !== 401 || !request || request._retry) {
         return Promise.reject(error);
       }
 
       request._retry = true;
+
       try {
         const token = await refreshAccessToken();
-        request.headers.Authorization = `Bearer ${token}`;
+
+        request.headers = AxiosHeaders.from(request.headers);
+        request.headers.set("Authorization", `Bearer ${token}`);
+
         return apiClient(request);
       } catch (refreshError) {
         sessionStore.clear();
